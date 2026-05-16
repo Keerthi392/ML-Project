@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ML Prediction System</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(to right, #667eea, #764ba2);
+            color: white;
+            text-align: center;
+        }
+
+        .card {
+            background: white;
+            color: black;
+            padding: 30px;
+            width: 400px;
+            margin: 60px auto;
+            border-radius: 12px;
+        }
+
+        select, button {
+            width: 90%;
+            padding: 10px;
+            margin: 10px;
+        }
+
+        button {
+            background: #667eea;
+            color: white;
+            border: none;
+        }
+
+        .yes { color: green; }
+        .no { color: red; }
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+
+<h2>🎾 Play Tennis Predictor</h2>
+
+<form method="POST">
+
+<select name="Outlook">
+<option>Sunny</option>
+<option>Overcast</option>
+<option>Rain</option>
+</select>
+
+<select name="Temperature">
+<option>Hot</option>
+<option>Mild</option>
+<option>Cool</option>
+</select>
+
+<select name="Humidity">
+<option>High</option>
+<option>Normal</option>
+</select>
+
+<select name="Wind">
+<option>Weak</option>
+<option>Strong</option>
+</select>
+
+<button type="submit">Predict</button>
+
+</form>
+
+{% if result %}
+
+<h3>
+Prediction:
+<span class="{{ 'yes' if result=='Yes' else 'no' }}">
+{{ result }}
+</span>
+</h3>
+
+<p>Confidence: {{ confidence }}%</p>
+
+{% endif %}
+
+</div>
+
+</body>
+</html>
